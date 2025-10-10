@@ -10,23 +10,23 @@ readme = "README.md"
 python = ">=3.12,<4.0.0"
 pydantic-settings = "^2.9.1"
 pydantic = {extras = ["email"], version = "^2.11.4"}
-sqlmodel = "^0.0.24"
+sqlmodel = "^0.0.27"
 
 [tool.poetry.group.dev.dependencies]
 pre-commit = ">=3.5.0"
-pytest = "^8.3.5"
-pytest-cases = "^3.8.6"
-pytest-mock = "^3.14.0"
-pytest-cov = "^6.1.1"
-ruff = "^0.11.10"
-fastapi-cli = "^0.0.7"
+pytest = "^8.3"
+pytest-cases = "^3.8"
+pytest-mock = "^3.14"
+pytest-cov = "^7.0"
+ruff = "^0.14"
+fastapi-cli = "^0.0.13"
 pytest-asyncio = "^0.26.0"
 
 [tool.poetry.group.rest-api.dependencies]
-fastapi = {extras = ["standard"], version = "^0.115.13"}
-sqlalchemy = "^2.0.41"
-flaat = "^1.2.0"
-opentelemetry-distro = "^0.55b1"
+fastapi = {extras = ["standard"], version = "^0.118"}
+sqlalchemy = "^2.0"
+flaat = "^1.2"
+opentelemetry-distro = "^0.58b0"
 
 [tool.poetry.group.mysql]
 optional = true
