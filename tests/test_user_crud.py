@@ -37,6 +37,7 @@ from unittest import mock
 
 import pytest
 
+from app.v1.models import User
 from app.v1.users.crud import (
     add_user,
     delete_user,
@@ -45,7 +46,7 @@ from app.v1.users.crud import (
     get_users,
     update_user,
 )
-from app.v1.users.schemas import User, UserCreate
+from app.v1.users.schemas import UserCreate
 
 
 @pytest.fixture

@@ -8,7 +8,7 @@ These tests cover:
 
 from pydantic import AnyHttpUrl
 
-from app.utils import HttpUrlType
+from app.v1.schemas import HttpUrlType
 
 
 class DummyDialect:

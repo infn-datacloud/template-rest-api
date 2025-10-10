@@ -31,12 +31,10 @@ from datetime import datetime
 from pydantic import AnyHttpUrl
 
 from app.v1.schemas import (
-    Creation,
     CreationQuery,
     CreationTime,
     Creator,
     CreatorQuery,
-    Editable,
     EditableQuery,
     Editor,
     EditorQuery,
@@ -193,15 +191,6 @@ def test_creator_query_fields():
     assert cq2.created_by == "abc"
 
 
-def test_creation_inheritance():
-    """Test Creation schema inherits from Creator and CreationTime."""
-    user_id = uuid.uuid4()
-    now = datetime.now()
-    creation = Creation(created_by=user_id, created_at=now)
-    assert creation.created_by == user_id
-    assert creation.created_at == now
-
-
 def test_creation_query_inheritance():
     """Test CreationQuery schema inherits from CreatorQuery and CreationTimeQuery."""
     now = datetime.now()
@@ -251,15 +240,6 @@ def test_editor_query_fields():
     assert eq2.updated_by == "xyz"
 
 
-def test_editable_inheritance():
-    """Test Editable schema inherits from Editor and UpdateTime."""
-    user_id = uuid.uuid4()
-    now = datetime.now()
-    editable = Editable(updated_by=user_id, updated_at=now)
-    assert editable.updated_by == user_id
-    assert editable.updated_at == now
-
-
 def test_editable_query_inheritance():
     """Test EditableQuery schema inherits from EditorQuery and UpdateQuery."""
     now = datetime.now()
@@ -271,5 +251,6 @@ def test_editable_query_inheritance():
 
 def test_error_message_fields():
     """Set detail in ErrorMessage."""
-    err = ErrorMessage(detail="Something went wrong")
+    err = ErrorMessage(status=1, detail="Something went wrong")
+    assert err.status == 1
     assert err.detail == "Something went wrong"
