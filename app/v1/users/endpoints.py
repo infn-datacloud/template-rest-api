@@ -7,6 +7,7 @@ from fastapi import (
     APIRouter,
     Depends,
     HTTPException,
+    Query,
     Request,
     Response,
     Security,
@@ -17,6 +18,7 @@ from app.auth import AuthenticationDep, check_authorization
 from app.db import SessionDep
 from app.exceptions import ConflictError, NoItemToUpdateError, NotNullError
 from app.utils import add_allow_header_to_resp
+from app.v1.models import User
 from app.v1.schemas import ErrorMessage, ItemID
 from app.v1.users.crud import (
     add_user,
@@ -25,7 +27,7 @@ from app.v1.users.crud import (
     get_users,
     update_user,
 )
-from app.v1.users.schemas import User, UserCreate, UserList, UserQueryDep
+from app.v1.users.schemas import UserCreate, UserList, UserQuery
 
 user_router = APIRouter(prefix="/users", tags=["users"])
 
@@ -134,7 +136,7 @@ def create_user(
     },
 )
 def retrieve_users(
-    request: Request, params: UserQueryDep, session: SessionDep
+    request: Request, params: Annotated[UserQuery, Query()], session: SessionDep
 ) -> UserList:
     """Retrieve a paginated list of users based on query parameters.
 

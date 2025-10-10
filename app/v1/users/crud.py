@@ -13,8 +13,9 @@ from sqlmodel import Session
 from app.auth import AuthenticationDep
 from app.db import SessionDep
 from app.v1.crud import add_item, delete_item, get_item, get_items, update_item
+from app.v1.models import User
 from app.v1.schemas import ItemID
-from app.v1.users.schemas import User, UserCreate
+from app.v1.users.schemas import UserCreate
 
 
 def get_user(user_id: uuid.UUID, session: SessionDep) -> User | None:

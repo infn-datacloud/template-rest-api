@@ -2,14 +2,13 @@
 
 from typing import Annotated
 
-from fastapi import Query
 from pydantic import AnyHttpUrl, EmailStr
-from sqlmodel import AutoString, Field, SQLModel, UniqueConstraint
+from sqlmodel import AutoString, Field, SQLModel
 
-from app.utils import HttpUrlType
 from app.v1.schemas import (
-    CreationTime,
     CreationTimeQuery,
+    CreationTimeRead,
+    HttpUrlType,
     ItemID,
     PaginatedList,
     PaginationQuery,
@@ -23,29 +22,25 @@ class UserBase(SQLModel):
     sub: Annotated[str, Field(description="Issuer's subject associated with this user")]
     name: Annotated[str, Field(description="User name and surname")]
     email: Annotated[
-        EmailStr, Field(description="User email address", sa_type=AutoString)
+        EmailStr, Field(sa_type=AutoString, description="User email address")
     ]
-    issuer: Annotated[AnyHttpUrl, Field(description="Issuer URL", sa_type=HttpUrlType)]
+    issuer: Annotated[AnyHttpUrl, Field(sa_type=HttpUrlType, description="Issuer URL")]
 
 
-class User(ItemID, CreationTime, UserBase, table=True):
+class UserCreate(UserBase):
+    """Schema used to define request's body parameters of a POST on 'users' endpoint."""
+
+
+class UserRead(ItemID, CreationTimeRead, UserBase):
     """Schema used to return User's data to clients."""
-
-    __table_args__ = (
-        UniqueConstraint("sub", "issuer", name="unique_sub_issuer_couple"),
-    )
 
 
 class UserList(PaginatedList):
     """Schema used to return paginated list of Users' data to clients."""
 
     data: Annotated[
-        list[User], Field(default_factory=list, description="List of users")
+        list[UserRead], Field(default_factory=list, description="List of users")
     ]
-
-
-class UserCreate(UserBase):
-    """Schema used to define request's body parameters of a POST on 'users' endpoint."""
 
 
 class UserQuery(CreationTimeQuery, PaginationQuery, SortQuery):
@@ -69,6 +64,3 @@ class UserQuery(CreationTimeQuery, PaginationQuery, SortQuery):
         str | None,
         Field(default=None, description="User's issuer URL must contain this string"),
     ]
-
-
-UserQueryDep = Annotated[UserQuery, Query()]

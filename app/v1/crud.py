@@ -9,8 +9,8 @@ from sqlmodel import Session, SQLModel, asc, delete, desc, func, select, update
 
 from app.exceptions import ConflictError, NoItemToUpdateError, NotNullError
 from app.utils import split_camel_case
+from app.v1.models import User
 from app.v1.schemas import ItemID
-from app.v1.users.schemas import User
 
 Entity = TypeVar("Entity", bound=ItemID)
 CreateModel = TypeVar("CreateModel", bound=SQLModel)
