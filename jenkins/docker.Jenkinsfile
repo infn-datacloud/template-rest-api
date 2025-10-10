@@ -38,7 +38,7 @@ pipeline {
                                 imageName: "${PROJECT_NAME}",
                                 dockerfile: "${DOCKERFILE}",
                                 registryType: 'dockerhub',
-                                pythonVersion: '3.12'
+                                pythonVersion: '3.12',
                                 isLatest: true
                             )
                         }
