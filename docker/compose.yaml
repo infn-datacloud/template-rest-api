@@ -17,7 +17,7 @@ services:
       DB_USER: app-user
       DB_PASSWORD: changeit
       DB_HOST: db
-      DB_NAME: app-db
+      DB_NAME: app_db
       OPA_AUTHZ_URL: http://opa:8181/v1/data/app
       TRUSTED_IDP_LIST: '["https://iam.cloud.infn.it/"]'
 
@@ -31,7 +31,7 @@ services:
       - db-data:/var/lib/mysql
     environment:
       MYSQL_ROOT_PASSWORD: changeit
-      MYSQL_DATABASE: app-db
+      MYSQL_DATABASE: app_db
       MYSQL_USER: app-user
       MYSQL_PASSWORD: changeit
     healthcheck:

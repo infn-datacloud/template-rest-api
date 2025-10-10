@@ -1,4 +1,4 @@
-"""Fixtures for fed-mgr tests."""
+"""Fixtures for app tests."""
 
 from unittest import mock
 
