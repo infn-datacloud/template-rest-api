@@ -1,17 +1,54 @@
 services:
   app:
-    image: harbor.cloud.infn.it/datacloud-middleware/app
+    image: template
     container_name: app
     restart: unless-stopped
     depends_on:
-      - opa
+      db:
+        condition: service_healthy
+      opa:
+        condition: service_started
     ports:
       - 8000:80
     environment:
       AUTHN_MODE: local
-      AUTHZ_MODE: opa 
-    networks:
-      - app-net
+      AUTHZ_MODE: opa
+      DB_SCHEME: mysql+pymysql
+      DB_USER: app-user
+      DB_PASSWORD: changeit
+      DB_HOST: db
+      DB_NAME: app-db
+      OPA_AUTHZ_URL: http://opa:8181/v1/data/app
+      TRUSTED_IDP_LIST: '["https://iam.cloud.infn.it/"]'
+
+  db:
+    image: mysql:8
+    container_name: db
+    restart: unless-stopped
+    ports:
+      - 3306:3306
+    volumes:
+      - db-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: changeit
+      MYSQL_DATABASE: app-db
+      MYSQL_USER: app-user
+      MYSQL_PASSWORD: changeit
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "127.0.0.1",
+          "-uroot",
+          "-p${MYSQL_ROOT_PASSWORD}",
+          "--silent",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 50
 
   opa:
     image: openpolicyagent/opa
@@ -21,9 +58,6 @@ services:
     volumes:
       - ../opa/data:/app:ro
     command: run --server --log-level debug --addr 0.0.0.0:8181 /app
-
-networks:
-  app-net:
 
 volumes:
   db-data:
