@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    io.kompose.service: db
+  name: db-cm0
+data:
+  MYSQL_DATABASE: app_db
+  MYSQL_USER: app-user
+  MYSQL_PASSWORD: changeit
+  MYSQL_ROOT_PASSWORD: changeit
